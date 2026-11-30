@@ -1,0 +1,12 @@
+{
+  "scenarios": [
+    { "id": "salary_negotiation", "roles": ["hr", "manager", "senior_leader"] },
+    { "id": "raise_promotion",    "roles": ["manager", "senior_leader", "hr"] },
+    { "id": "resignation",        "roles": ["manager", "hr", "senior_leader"] },
+    { "id": "say_no_scope",       "roles": ["client", "manager", "senior_leader", "colleague"] },
+    { "id": "give_feedback",      "roles": ["colleague", "manager"] },
+    { "id": "receive_review",     "roles": ["manager", "senior_leader", "hr"] }
+  ],
+  "personalities": ["friendly", "stubborn", "defensive", "evasive"],
+  "defaults": { "personality": "friendly", "difficulty": 3 }
+}

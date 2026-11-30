@@ -1,0 +1,118 @@
+{
+  "app": {
+    "pageTitle": "Prueba · Rehearse difficult work conversations",
+    "eyebrow": "Rehearsal room for work conversations",
+    "title": "Practise the conversation before it happens.",
+    "subtitle": "Pick a situation and a counterpart. They will push back like a real person. Afterwards, an honest coach shows you what worked and what to say instead.",
+    "privacy": "Nothing is saved. Your conversation lives only in this tab and disappears when you close it. To create the replies, your messages are sent to an AI service (Groq); Prueba itself stores nothing. Please don't use real names or confidential details.",
+    "footer": "Prueba is a practice tool, not professional or legal advice.",
+    "leaveWarning": "Your conversation will be lost if you leave this page."
+  },
+  "setup": {
+    "language": "Language",
+    "scenarioLabel": "Choose a situation",
+    "roleLabel": "Who are you talking to?",
+    "personalityLabel": "How do they behave?",
+    "difficultyLabel": "Difficulty",
+    "start": "Start the conversation",
+    "pickScenario": "Choose a situation to begin.",
+    "ready": "The other person will speak first."
+  },
+  "scenarios": {
+    "salary_negotiation": {
+      "title": "Negotiate a job offer",
+      "desc": "You have the offer. Now get the salary and package you deserve.",
+      "goal": "Get a better offer (higher salary or a better package) while keeping the relationship positive."
+    },
+    "raise_promotion": {
+      "title": "Ask for a raise or promotion",
+      "desc": "Make the case for what you have earned in your current role.",
+      "goal": "Get a commitment to a raise or promotion, or a concrete plan with criteria and a date."
+    },
+    "resignation": {
+      "title": "Hand in your notice",
+      "desc": "Resign professionally, even when they try to change your mind.",
+      "goal": "Resign clearly, agree the notice period and handover, and don't get talked out of it."
+    },
+    "say_no_scope": {
+      "title": "Say no to extra work",
+      "desc": "Push back on a scope change or an impossible deadline without burning bridges.",
+      "goal": "Say no, or renegotiate time, budget or trade-offs, while keeping the relationship good."
+    },
+    "give_feedback": {
+      "title": "Give critical feedback",
+      "desc": "Tell someone something they won't want to hear, fairly and clearly.",
+      "goal": "Give specific, fair feedback, get it acknowledged, and agree a concrete next step."
+    },
+    "receive_review": {
+      "title": "Handle a tough performance review",
+      "desc": "Stay composed, understand the criticism and push back where it is unfair.",
+      "goal": "Stay professional, push back on unfair points with facts, and leave with clear expectations."
+    }
+  },
+  "roles": {
+    "manager": "Manager",
+    "hr": "HR",
+    "client": "Client",
+    "colleague": "Colleague",
+    "senior_leader": "Senior leader"
+  },
+  "personalities": {
+    "friendly": { "title": "Friendly", "desc": "Warm and polite, but still has real limits." },
+    "stubborn": { "title": "Stubborn", "desc": "Holds their position and makes you earn every step." },
+    "defensive": { "title": "Defensive", "desc": "Takes things personally and deflects blame." },
+    "evasive": { "title": "Evasive", "desc": "Stays vague and avoids committing to anything." }
+  },
+  "difficulty": {
+    "1": { "title": "1 · Gentle", "desc": "Gives in to decent points." },
+    "2": { "title": "2 · Easy", "desc": "Pushes back a little." },
+    "3": { "title": "3 · Realistic", "desc": "Like a typical professional." },
+    "4": { "title": "4 · Tough", "desc": "Strong arguments and pressure." },
+    "5": { "title": "5 · Relentless", "desc": "Concedes only to excellent arguments." }
+  },
+  "chat": {
+    "goalLabel": "Your goal:",
+    "you": "You",
+    "placeholder": "Type your reply…",
+    "send": "Send",
+    "enterHint": "Enter to send, Shift + Enter for a new line.",
+    "end": "End & get feedback",
+    "restart": "Start over",
+    "retry": "Try again",
+    "confirmRestart": "Start over? This conversation will be lost.",
+    "limitReached": "You have reached the length limit for one conversation. Click “End & get feedback”.",
+    "difficultyShort": "Difficulty {n}/5"
+  },
+  "debrief": {
+    "eyebrow": "Debrief",
+    "loading": "Your coach is reviewing the conversation…",
+    "overall": "Overall",
+    "strongest": "Your strongest line",
+    "lostGround": "Where you lost ground",
+    "betterPhrase": "A better way to say it",
+    "insteadOf": "Instead of",
+    "try": "Try",
+    "transcript": "Show the full conversation",
+    "again": "Try again, same setup",
+    "newScenario": "Choose a new situation",
+    "retry": "Try again",
+    "backToChat": "Back to the conversation",
+    "scores": {
+      "clarity": "Clarity",
+      "confidence": "Confidence",
+      "professionalism": "Professionalism",
+      "argumentation": "Argumentation",
+      "goal_reached": "Goal reached"
+    }
+  },
+  "errors": {
+    "network": "Couldn't reach Prueba's server. Check your internet connection and try again.",
+    "timeout": "The reply took too long. Please try again.",
+    "busy": "Prueba is busy right now (free tier limit). Wait a minute and try again.",
+    "too_short": "Have at least two exchanges before asking for feedback.",
+    "message_too_long": "That message is too long. Please shorten it.",
+    "too_long": "This conversation has reached its length limit.",
+    "ai_error": "The AI had a problem answering. Please try again.",
+    "generic": "Something went wrong. Please try again."
+  }
+}

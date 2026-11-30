@@ -1,0 +1,9 @@
+[
+  { "code": "en", "name": "English",  "launched": true },
+  { "code": "de", "name": "Deutsch",  "launched": false },
+  { "code": "es", "name": "Español",  "launched": false },
+  { "code": "hi", "name": "हिन्दी",    "launched": false },
+  { "code": "ta", "name": "தமிழ்",    "launched": false },
+  { "code": "te", "name": "తెలుగు",   "launched": false },
+  { "code": "kn", "name": "ಕನ್ನಡ",    "launched": false }
+]

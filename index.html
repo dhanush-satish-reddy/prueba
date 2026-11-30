@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prueba · Rehearse difficult work conversations</title>
+  <meta name="description" content="Practise difficult workplace conversations against a realistic AI counterpart, then get an honest debrief. Free, no login, nothing saved.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23b4441e'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' font-weight='700' fill='white' text-anchor='middle'%3EP%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./">
+      <span class="brand-mark" aria-hidden="true">P</span>
+      <span class="brand-name">Prueba</span>
+    </a>
+    <label class="lang">
+      <span class="sr-only" data-i18n="setup.language">Language</span>
+      <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-3a15.7 15.7 0 0 0-1.4-3.6A8 8 0 0 1 18.9 8ZM12 4a13.9 13.9 0 0 1 1.9 4h-3.8A13.9 13.9 0 0 1 12 4ZM4.3 14a8.2 8.2 0 0 1 0-4h3.4a16.5 16.5 0 0 0 0 4H4.3Zm.8 2h3a15.7 15.7 0 0 0 1.4 3.6A8 8 0 0 1 5.1 16Zm3-8h-3a8 8 0 0 1 4.4-3.6A15.7 15.7 0 0 0 8.1 8ZM12 20a13.9 13.9 0 0 1-1.9-4h3.8A13.9 13.9 0 0 1 12 20Zm2.3-6H9.7a14.7 14.7 0 0 1 0-4h4.6a14.7 14.7 0 0 1 0 4Zm.2 5.6a15.7 15.7 0 0 0 1.4-3.6h3a8 8 0 0 1-4.4 3.6Zm1.8-5.6a16.5 16.5 0 0 0 0-4h3.4a8.2 8.2 0 0 1 0 4h-3.4Z"/></svg>
+      <select id="lang-select"></select>
+    </label>
+  </header>
+
+  <main>
+    <!-- ============ SCREEN 1: SETUP ============ -->
+    <section id="screen-setup" class="screen">
+      <div class="hero">
+        <p class="eyebrow" data-i18n="app.eyebrow">Rehearsal room for work conversations</p>
+        <h1 data-i18n="app.title">Practise the conversation before it happens.</h1>
+        <p class="lead" data-i18n="app.subtitle">Pick a situation and a counterpart. They will push back like a real person. Afterwards, an honest coach shows you what worked and what to say instead.</p>
+      </div>
+
+      <form id="setup-form" novalidate>
+        <fieldset class="block">
+          <legend><span class="num">1</span><span data-i18n="setup.scenarioLabel">Choose a situation</span></legend>
+          <div id="scenario-list" class="cards"></div>
+        </fieldset>
+
+        <fieldset class="block">
+          <legend><span class="num">2</span><span data-i18n="setup.roleLabel">Who are you talking to?</span></legend>
+          <div id="role-list" class="chips"></div>
+        </fieldset>
+
+        <fieldset class="block">
+          <legend><span class="num">3</span><span data-i18n="setup.personalityLabel">How do they behave?</span></legend>
+          <div id="personality-list" class="cards cards-small"></div>
+        </fieldset>
+
+        <fieldset class="block">
+          <legend><span class="num">4</span><span data-i18n="setup.difficultyLabel">Difficulty</span></legend>
+          <div class="difficulty">
+            <input type="range" id="difficulty" min="1" max="5" step="1" value="3">
+            <output id="difficulty-output" for="difficulty"></output>
+          </div>
+        </fieldset>
+
+        <div class="start-row">
+          <button type="submit" class="btn primary btn-lg" id="start-btn" disabled data-i18n="setup.start">Start the conversation</button>
+          <p class="hint" id="setup-hint" data-i18n="setup.pickScenario">Choose a situation to begin.</p>
+        </div>
+      </form>
+
+      <p class="privacy" data-i18n="app.privacy">Nothing is saved.</p>
+    </section>
+
+    <!-- ============ SCREEN 2: CHAT ============ -->
+    <section id="screen-chat" class="screen" hidden>
+      <div class="chat-head">
+        <div>
+          <h2 id="chat-title"></h2>
+          <p id="chat-meta" class="meta"></p>
+        </div>
+        <div class="chat-actions">
+          <button type="button" id="restart-btn" class="btn ghost" data-i18n="chat.restart">Start over</button>
+          <button type="button" id="end-btn" class="btn primary" data-i18n="chat.end">End &amp; get feedback</button>
+        </div>
+      </div>
+
+      <div class="goal">
+        <strong data-i18n="chat.goalLabel">Your goal:</strong>
+        <span id="chat-goal"></span>
+      </div>
+
+      <div id="messages" class="messages" aria-live="polite"></div>
+
+      <div id="chat-error" class="error-box" hidden>
+        <p id="chat-error-text"></p>
+        <button type="button" id="chat-retry" class="btn ghost small" data-i18n="chat.retry" hidden>Try again</button>
+      </div>
+
+      <p id="limit-note" class="hint center" data-i18n="chat.limitReached" hidden></p>
+
+      <form id="composer" class="composer">
+        <label for="input" class="sr-only" data-i18n="chat.placeholder">Your reply</label>
+        <textarea id="input" rows="2" maxlength="1200" data-i18n-placeholder="chat.placeholder" placeholder="Type your reply…"></textarea>
+        <button type="submit" class="btn primary" id="send-btn" data-i18n="chat.send">Send</button>
+      </form>
+      <p class="hint" data-i18n="chat.enterHint">Enter to send, Shift + Enter for a new line.</p>
+    </section>
+
+    <!-- ============ SCREEN 3: DEBRIEF ============ -->
+    <section id="screen-debrief" class="screen" hidden>
+      <div id="debrief-loading" class="loading">
+        <div class="spinner" aria-hidden="true"></div>
+        <p data-i18n="debrief.loading">Your coach is reviewing the conversation…</p>
+      </div>
+
+      <div id="debrief-error" class="error-box" hidden>
+        <p id="debrief-error-text"></p>
+        <div class="row">
+          <button type="button" id="debrief-retry" class="btn primary small" data-i18n="debrief.retry">Try again</button>
+          <button type="button" id="debrief-back" class="btn ghost small" data-i18n="debrief.backToChat">Back to the conversation</button>
+        </div>
+      </div>
+
+      <div id="debrief-content" hidden>
+        <p class="eyebrow" data-i18n="debrief.eyebrow">Debrief</p>
+        <h2 id="debrief-title"></h2>
+        <p id="debrief-meta" class="meta"></p>
+
+        <div class="overall">
+          <div class="overall-score"><span id="overall-score"></span><small>/10</small></div>
+          <p id="debrief-summary"></p>
+        </div>
+
+        <div id="score-list" class="scores"></div>
+
+        <div class="moments">
+          <article class="moment good" id="card-strongest">
+            <h3 data-i18n="debrief.strongest">Your strongest line</h3>
+            <blockquote id="strongest-quote"></blockquote>
+            <p id="strongest-why"></p>
+          </article>
+          <article class="moment bad" id="card-lost">
+            <h3 data-i18n="debrief.lostGround">Where you lost ground</h3>
+            <blockquote id="lost-quote"></blockquote>
+            <p id="lost-what"></p>
+          </article>
+          <article class="moment tip" id="card-better">
+            <h3 data-i18n="debrief.betterPhrase">A better way to say it</h3>
+            <p class="label" data-i18n="debrief.insteadOf">Instead of</p>
+            <blockquote id="better-instead"></blockquote>
+            <p class="label" data-i18n="debrief.try">Try</p>
+            <blockquote id="better-try" class="try"></blockquote>
+            <p id="better-why"></p>
+          </article>
+        </div>
+
+        <details class="transcript">
+          <summary data-i18n="debrief.transcript">Show the full conversation</summary>
+          <div id="transcript"></div>
+        </details>
+
+        <div class="row debrief-actions">
+          <button type="button" id="again-btn" class="btn primary" data-i18n="debrief.again">Try again, same setup</button>
+          <button type="button" id="new-btn" class="btn ghost" data-i18n="debrief.newScenario">Choose a new situation</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p data-i18n="app.footer">Prueba is a practice tool, not professional advice.</p>
+  </footer>
+
+  <script src="js/i18n.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
